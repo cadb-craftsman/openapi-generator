@@ -28,10 +28,10 @@ import org.springframework.lang.Nullable;
   @JsonSubTypes.Type(value = Child.class, name = "Child")
 })
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", comments = "Generator version: 7.29.0-SNAPSHOT")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", comments = "Generator version: 7.30.0-SNAPSHOT")
 public interface Base {
 
-  @NotNull 
+  
   @Schema(name = "kind", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("kind")
   String kind();

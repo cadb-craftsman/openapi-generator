@@ -1007,6 +1007,10 @@ public abstract class AbstractJavaCodegen extends DefaultCodegen implements Code
         return null;
     }
 
+    protected String reasonForRecordParent(CodegenModel cm) {
+        return cm.parent != null ? "it has a parent (" + cm.parent + ")" : null;
+    }
+
     /** A family reason may name the affected member. */
     protected String reasonForRecordFamilyMember(CodegenModel cm) {
         return null;
@@ -1473,8 +1477,9 @@ public abstract class AbstractJavaCodegen extends DefaultCodegen implements Code
     }
 
     private String reasonForClass(CodegenModel cm, Map<String, String> constructedByDefault) {
-        if (cm.parent != null) {
-            return "it has a parent (" + cm.parent + ")";
+        String parentReason = reasonForRecordParent(cm);
+        if (parentReason != null) {
+            return parentReason;
         }
         if (cm.hasChildren || (cm.children != null && !cm.children.isEmpty())) {
             return "it has child models";
@@ -2062,13 +2067,15 @@ public abstract class AbstractJavaCodegen extends DefaultCodegen implements Code
      */
     protected String getTypeDeclarationWithBeanValidation(Schema<?> items) {
         String typeDeclaration = getTypeDeclaration(items);
-
         String beanValidation = getBeanValidation(items);
         if (StringUtils.isEmpty(beanValidation)) {
             return typeDeclaration;
         }
-        int idxLt = typeDeclaration.indexOf('<');
+        return applyBeanValidation(typeDeclaration, beanValidation);
+    }
 
+    protected String applyBeanValidation(String typeDeclaration, String beanValidation) {
+        int idxLt = typeDeclaration.indexOf('<');
         int idx = idxLt < 0 ?
                 typeDeclaration.lastIndexOf('.') :
                 // last dot before the generic like in List<com.mycompany.Container<java.lang.Object>

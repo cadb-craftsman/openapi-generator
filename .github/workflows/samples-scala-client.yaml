@@ -10,6 +10,7 @@ on:
       - samples/client/others/scala-sttp4-jsoniter-style-examples/**
       - samples/client/others/scala-sttp4-jsoniter-features/**
       - samples/client/others/scala-sttp4-jsoniter-features-options/**
+      - samples/client/others/scala-sttp4-jsoniter-schema-types/**
       - samples/client/petstore/scala-akka/**
       - samples/client/petstore/scala-sttp/**
       - samples/client/petstore/scala-sttp-circe/**
@@ -24,6 +25,7 @@ on:
       - samples/client/others/scala-sttp4-jsoniter-style-examples/**
       - samples/client/others/scala-sttp4-jsoniter-features/**
       - samples/client/others/scala-sttp4-jsoniter-features-options/**
+      - samples/client/others/scala-sttp4-jsoniter-schema-types/**
       - samples/client/petstore/scala-akka/**
       - samples/client/petstore/scala-sttp/**
       - samples/client/petstore/scala-sttp-circe/**
@@ -45,6 +47,7 @@ jobs:
           - samples/client/others/scala-sttp4-jsoniter-style-examples
           - samples/client/others/scala-sttp4-jsoniter-features
           - samples/client/others/scala-sttp4-jsoniter-features-options
+          - samples/client/others/scala-sttp4-jsoniter-schema-types
           - samples/client/petstore/scala-akka
           - samples/client/petstore/scala-sttp
           - samples/client/petstore/scala-sttp-circe
@@ -74,7 +77,7 @@ jobs:
             ${{ matrix.sample }}/project/**.scala
             ${{ matrix.sample }}/project/**.sbt
       - name: Setup sbt launcher
-        uses: sbt/setup-sbt@v1.5.16
+        uses: sbt/setup-sbt@v1.6.0
       - name: Build and test
         working-directory: ${{ matrix.sample }}
         run: sbt -v test
